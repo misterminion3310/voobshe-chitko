@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>О сайте</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        body.dark-mode {
+            background-color: #121212;
+            color: #e0e0e0;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #2c3e50, #4a6491);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        body.dark-mode .header {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+        }
+        
+        .header h1 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+        
+        .menu1 {
+            background: #2c3e50;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        body.dark-mode .menu1 {
+            background: #1a1a2e;
+        }
+        
+        .menu1 ul {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+            margin: 0;
+        }
+        
+        .menu1 a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.5rem;
+            transition: transform 0.3s ease;
+            display: inline-block;
+        }
+        
+        .menu1 a:hover {
+            transform: scale(1.2);
+        }
+        
+        .theme-toggle {
+            background: #4a6491;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+        
+        .theme-toggle:hover {
+            background: #2c3e50;
+            transform: translateY(-2px);
+        }
+        
+        body.dark-mode .theme-toggle {
+            background: #16213e;
+        }
+        
+        body.dark-mode .theme-toggle:hover {
+            background: #1a1a2e;
+        }
+        
+        .theme-toggle i {
+            font-size: 1.1rem;
+        }
+        
+        .texts {
+            flex: 1;
+            padding: 40px 20px;
+            max-width: 800px;
+            margin: 0 auto;
+            width: 100%;
+        }
+        
+        .about-content {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 40px;
+        }
+        
+        body.dark-mode .about-content {
+            background: #1e1e1e;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .about-content h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+        
+        body.dark-mode .about-content h2 {
+            color: #bb86fc;
+        }
+        
+        .about-content p {
+            line-height: 1.6;
+            margin-bottom: 15px;
+            color: #555;
+        }
+        
+        body.dark-mode .about-content p {
+            color: #b0b0b0;
+        }
+        
+        .social-section {
+            text-align: center;
+            padding: 30px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        body.dark-mode .social-section {
+            background: #1e1e1e;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .social-section h3 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+        
+        body.dark-mode .social-section h3 {
+            color: #bb86fc;
+        }
+        
+        .social-section p {
+            color: #666;
+            margin-bottom: 25px;
+            font-size: 1.1rem;
+        }
+        
+        body.dark-mode .social-section p {
+            color: #b0b0b0;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .social-icon:hover {
+            transform: translateY(-3px) scale(1.1);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+        }
+        
+        .facebook { background-color: #3b5998; }
+        .telegram { background-color: #0088cc; }
+        .github { background-color: #333; }
+        .vk { background-color: #4C75A3; }
+        
+        .footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: auto;
+        }
+        
+        body.dark-mode .footer {
+            background: #1a1a2e;
+        }
+        
+        @media (max-width: 600px) {
+            .menu1 {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .menu1 ul {
+                gap: 20px;
+                justify-content: center;
+            }
+            
+            .menu1 a {
+                font-size: 1.3rem;
+            }
+            
+            .social-icon {
+                width: 45px;
+                height: 45px;
+                font-size: 1.1rem;
+            }
+            
+            .theme-toggle {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <h1>О моём сайте</h1>
+        <nav class="menu1">
+            <ul>
+                <li><a href="home.html" title="Главная">🏠</a></li>
+                <li><a href="about.html" title="О нас">🍔</a></li>
+                <li><a href="content.html" title="Контакты">🥐</a></li>
+            </ul>
+            <button class="theme-toggle" id="themeToggle">
+                <i class="fas fa-moon"></i>
+                <span>Темная тема</span>
+            </button>
+        </nav> 
+    </header>
+    
+    <div class="texts">
+        <div class="about-content">
+            <h2>Добро пожаловать на мой сайт😀</h2>
+            <p>этот сайт сделан для сдачи финальной работы. Может буду его обновлять</p>
+            
+        </div>
+        
+        <div class="social-section">
+            <h3>Присоединяйтесь ко мне в социальных сетях</h3>
+            <p>Следите за нашими новостями, проектами и обновлениями</p>
+            
+            <div class="social-links">
+                <a href="https://t.me/ekaterina_mizulina" target="_blank" class="social-icon telegram" title="Telegram">
+                    <i class="fab fa-telegram-plane"></i>
+                </a>
+                <a href="https://github.com/misterminion3310" target="_blank" class="social-icon github" title="GitHub">
+                    <i class="fab fa-github"></i>
+                </a>
+                <a href="https://vk.com/durov" target="_blank" class="social-icon vk" title="ВКонтакте">
+                    <i class="fab fa-vk"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <footer class="footer">
+        <p>@Наша компания | 2023</p>
+    </footer>
+    
+    <script>
+        // Переключение темы
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = themeToggle.querySelector('i');
+        const themeText = themeToggle.querySelector('span');
+        
+        // Проверяем сохраненную тему
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'dark') {
+            document.body.classList.add('dark-mode');
+            themeIcon.className = 'fas fa-sun';
+            themeText.textContent = 'Светлая тема';
+        }
+        
+        themeToggle.addEventListener('click', function() {
+            document.body.classList.toggle('dark-mode');
+            
+            if (document.body.classList.contains('dark-mode')) {
+                themeIcon.className = 'fas fa-sun';
+                themeText.textContent = 'Светлая тема';
+                localStorage.setItem('theme', 'dark');
+            } else {
+                themeIcon.className = 'fas fa-moon';
+                themeText.textContent = 'Темная тема';
+                localStorage.setItem('theme', 'light');
+            }
+        });
+        
+        // Анимация для иконок соцсетей
+        const socialIcons = document.querySelectorAll('.social-icon');
+        socialIcons.forEach(icon => {
+            icon.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-3px) scale(1.1)';
+            });
+            
+            icon.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+        
+        // Анимация для навигационных иконок
+        const navIcons = document.querySelectorAll('.menu1 a');
+        navIcons.forEach(icon => {
+            icon.addEventListener('mouseenter', function() {
+                this.style.transform = 'scale(1.2)';
+            });
+            
+            icon.addEventListener('mouseleave', function() {
+                this.style.transform = 'scale(1)';
+            });
+        });
+    </script>
+</body>
+</html>

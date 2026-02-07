@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML и CSS: Примеры контейнеров</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        body.dark-mode {
+            background-color: #121212;
+            color: #e0e0e0;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #2c3e50, #4a6491);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+        }
+        
+        body.dark-mode .header {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+        }
+        
+        .header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .menu1 {
+            background: #2c3e50;
+            padding: 15px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 40px;
+        }
+        
+        body.dark-mode .menu1 {
+            background: #1a1a2e;
+        }
+        
+        .menu1 ul {
+            list-style: none;
+            display: flex;
+            gap: 40px;
+            margin: 0;
+        }
+        
+        .menu1 a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.8rem;
+            transition: transform 0.3s ease;
+            display: inline-block;
+        }
+        
+        .menu1 a:hover {
+            transform: scale(1.2);
+        }
+        
+        .theme-toggle {
+            background: #4a6491;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .theme-toggle:hover {
+            background: #2c3e50;
+            transform: translateY(-2px);
+        }
+        
+        body.dark-mode .theme-toggle {
+            background: #16213e;
+        }
+        
+        body.dark-mode .theme-toggle:hover {
+            background: #1a1a2e;
+        }
+        
+        .theme-toggle i {
+            font-size: 1.2rem;
+        }
+        
+        .containers {
+            flex: 1;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            padding: 40px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+        
+        .conteiner {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            width: 300px;
+            text-align: center;
+            transition: transform 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        body.dark-mode .conteiner {
+            background: #1e1e1e;
+            color: #e0e0e0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .conteiner:hover {
+            transform: translateY(-5px);
+        }
+        
+        body.dark-mode .conteiner:hover {
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+        }
+        
+        .conteiner h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+        
+        body.dark-mode .conteiner h2 {
+            color: #bb86fc;
+        }
+        
+        .conteiner img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .conteiner p {
+            color: #555;
+            line-height: 1.6;
+            font-size: 1rem;
+        }
+        
+        body.dark-mode .conteiner p {
+            color: #b0b0b0;
+        }
+        
+        .conteiner ul, .conteiner ol {
+            text-align: left;
+            padding-left: 20px;
+            color: #555;
+            line-height: 1.8;
+        }
+        
+        body.dark-mode .conteiner ul,
+        body.dark-mode .conteiner ol {
+            color: #b0b0b0;
+        }
+        
+        .conteiner li {
+            margin-bottom: 8px;
+        }
+        
+        body.dark-mode .conteiner li {
+            color: #b0b0b0;
+        }
+        
+        .social-section {
+            text-align: center;
+            padding: 30px 20px;
+            background: white;
+            margin: 40px auto;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            max-width: 800px;
+            width: 100%;
+        }
+        
+        body.dark-mode .social-section {
+            background: #1e1e1e;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .social-section h3 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 1.6rem;
+        }
+        
+        body.dark-mode .social-section h3 {
+            color: #bb86fc;
+        }
+        
+        .social-section p {
+            color: #666;
+            margin-bottom: 25px;
+            font-size: 1.1rem;
+        }
+        
+        body.dark-mode .social-section p {
+            color: #b0b0b0;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .social-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .social-icon:hover {
+            transform: translateY(-3px) scale(1.1);
+        }
+        
+        .facebook { background-color: #3b5998; }
+        .telegram { background-color: #0088cc; }
+        .github { background-color: #333; }
+        .vk { background-color: #4C75A3; }
+        
+        .footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: auto;
+        }
+        
+        body.dark-mode .footer {
+            background: #1a1a2e;
+        }
+        
+        @media (max-width: 768px) {
+            .containers {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .conteiner {
+                width: 100%;
+                max-width: 400px;
+            }
+            
+            .menu1 {
+                flex-direction: column;
+                gap: 15px;
+                padding: 15px 20px;
+            }
+            
+            .menu1 ul {
+                gap: 30px;
+            }
+            
+            .menu1 a {
+                font-size: 1.5rem;
+            }
+            
+            .theme-toggle {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <h1>HTML и CSS: Примеры контейнеров</h1>
+        <p>Три типа контейнеров с разными содержимым</p>    
+    </header>
+    
+    <nav class="menu1">
+        <ul>
+            <li><a href="home.html">🏠</a></li>
+            <li><a href="about.html">🍔</a></li>
+            <li><a href="content.html">🥐</a></li>
+        </ul>
+        <button class="theme-toggle" id="themeToggle">
+            <i class="fas fa-moon"></i>
+            <span>Темная тема</span>
+        </button>
+    </nav> 
+ 
+    <div class="containers">
+        <!-- 1 container -->
+        <div class="conteiner">
+            <h2>просто фотка</h2>
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQhb2CFhB8FIMxvTkVr25gGh1McXEMhBkpgoA&s" alt="Пример изображения">
+            <p>Всем привет!</p>
+        </div>
+        
+        <!-- 2 container -->
+        <div class="conteiner">
+            <h2>номерки</h2>
+            <ul>
+                <li>Первый номерок</li>
+                <li>Второй номерок</li>
+                <li>Третий номерок</li>
+                <li>Четвертый номерок</li>
+            </ul>
+        </div> 
+        
+        <!-- 3 container -->
+        <div class="conteiner">
+            <h2>чебупели</h2>
+            <ol>
+                <li>Первый чебупеля</li>
+                <li>Второй чебупеля</li>
+                <li>Третий чебупеля</li>
+                <li>Четвертый чебупеля</li>
+            </ol>
+        </div> 
+    </div>
+    
+    <div class="social-section">
+        <h3>Я в социальных сетях</h3>
+        <p>Следите за нашими обновлениями и новыми примерами кода</p>
+        
+        <div class="social-links">
+            <a href="https://t.me/ekaterina_mizulina" target="_blank" class="social-icon telegram" title="Telegram">
+                <i class="fab fa-telegram-plane"></i>
+            </a>
+            <a href="https://github.com/misterminion3310" target="_blank" class="social-icon github" title="GitHub">
+                <i class="fab fa-github"></i>
+            </a>
+            <a href="https://vk.com/durov" target="_blank" class="social-icon vk" title="ВКонтакте">
+                <i class="fab fa-vk"></i>
+            </a>
+        </div>
+    </div>
+ 
+    <footer class="footer">
+        <p>@Name</p>
+    </footer>
+ 
+    <script>
+        // Переключение темы
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = themeToggle.querySelector('i');
+        const themeText = themeToggle.querySelector('span');
+        
+        // Проверяем сохраненную тему
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'dark') {
+            document.body.classList.add('dark-mode');
+            themeIcon.className = 'fas fa-sun';
+            themeText.textContent = 'Светлая тема';
+        }
+        
+        themeToggle.addEventListener('click', function() {
+            document.body.classList.toggle('dark-mode');
+            
+            if (document.body.classList.contains('dark-mode')) {
+                themeIcon.className = 'fas fa-sun';
+                themeText.textContent = 'Светлая тема';
+                localStorage.setItem('theme', 'dark');
+            } else {
+                themeIcon.className = 'fas fa-moon';
+                themeText.textContent = 'Темная тема';
+                localStorage.setItem('theme', 'light');
+            }
+        });
+        
+        // Анимация для контейнеров
+        const containers = document.querySelectorAll('.conteiner');
+        containers.forEach(container => {
+            container.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-5px)';
+                if (document.body.classList.contains('dark-mode')) {
+                    this.style.boxShadow = '0 10px 25px rgba(0, 0, 0, 0.5)';
+                } else {
+                    this.style.boxShadow = '0 10px 25px rgba(0, 0, 0, 0.15)';
+                }
+            });
+            
+            container.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+                if (document.body.classList.contains('dark-mode')) {
+                    this.style.boxShadow = '0 5px 15px rgba(0, 0, 0, 0.3)';
+                } else {
+                    this.style.boxShadow = '0 5px 15px rgba(0, 0, 0, 0.1)';
+                }
+            });
+        });
+        
+        // Анимация для иконок соцсетей
+        const socialIcons = document.querySelectorAll('.social-icon');
+        socialIcons.forEach(icon => {
+            icon.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-3px) scale(1.1)';
+            });
+            
+            icon.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+    </script>
+</body>
+</html>
